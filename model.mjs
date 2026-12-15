@@ -11,9 +11,11 @@ const HEAT_OF_VAPORIZATION = 2_500_000;
 const VISIBLE_ICE = 0.005;
 const WATER_CAPACITY = 0.25;
 const WET_GLASS = 0.06;
+// An estimated 2 mm layer of fresh snow shields most of the glass from vapor.
+const FULL_SNOW_COVER = 0.30; // kg/m² water equivalent
 
 // Change this when the numerical forecast changes so observations can be compared by version.
-export const MODEL_VERSION = '2026-11-24.1';
+export const MODEL_VERSION = '2026-12-15.1';
 
 export const DEFAULTS = Object.freeze({
   departure: '08:00',
@@ -40,6 +42,7 @@ const weatherVariables = [
   'diffuse_radiation_instant',
   'rain',
   'showers',
+  'snowfall',
 ];
 
 const parkingProfiles = {
@@ -247,11 +250,14 @@ function weatherReader(weather, start, end) {
       (series, i) => i < 8 ? series[left] * (1 - part) + series[right] * part : series[right],
     );
     const rain = data[8][right] + data[9][right];
+    // Open-Meteo's default ratio is 7 cm of snow to 10 mm of liquid water.
+    const snow = data[10][right] * 10 / 7;
     return {
       air, vapor: vaporOverWater(dew), lowCloud, midCloud, highCloud, wind,
       direct: Math.max(0, direct),
       diffuse: Math.max(0, diffuse),
       rain: Math.max(0, rain),
+      snow: Math.max(0, snow),
     };
   };
 }
@@ -290,9 +296,11 @@ function advance(state, wx, profile, scenario, seconds) {
   state.back += backFlux * seconds / profile.backCapacity;
   const rain = wx.rain * profile.parking.wetting * profile.surface.rainCapture;
   state.water = Math.min(WATER_CAPACITY, state.water + rain * seconds / 3600);
+  state.snow += wx.snow * profile.snowCapture * seconds / 3600;
 
   const vaporDensityFactor = 1 / (461.5 * (273.15 + (wx.air + state.glass) / 2));
-  const massCoupling = outerCoupling / 1_250;
+  const exposedFraction = 1 - Math.min(1, state.snow / FULL_SNOW_COVER);
+  const massCoupling = exposedFraction * outerCoupling / 1_250;
   if (state.glass <= 0 && state.water < 1e-6) {
     const vaporDifference = wx.vapor - vaporOverIce(state.glass);
     const exchange = Math.max(-state.ice, massCoupling * vaporDifference * vaporDensityFactor * seconds);
@@ -313,11 +321,14 @@ function advance(state, wx, profile, scenario, seconds) {
     state.ice += freeze;
     state.water -= freeze;
     glassEnergy += freeze * HEAT_OF_FUSION;
-  } else if (glassEnergy > 0 && state.ice > 0) {
-    const melt = Math.min(state.ice, glassEnergy / HEAT_OF_FUSION);
-    state.ice -= melt;
-    state.water = Math.min(WATER_CAPACITY, state.water + melt);
-    glassEnergy -= melt * HEAT_OF_FUSION;
+  } else if (glassEnergy > 0) {
+    const meltBudget = glassEnergy / HEAT_OF_FUSION;
+    const snowMelt = Math.min(state.snow, meltBudget);
+    const iceMelt = Math.min(state.ice, meltBudget - snowMelt);
+    state.snow -= snowMelt;
+    state.ice -= iceMelt;
+    state.water = Math.min(WATER_CAPACITY, state.water + snowMelt + iceMelt);
+    glassEnergy -= (snowMelt + iceMelt) * HEAT_OF_FUSION;
   }
   state.glass = glassEnergy / profile.surface.glassCapacity;
 }
@@ -329,7 +340,7 @@ function publicPoint(t, air, glass, moisture, ice) {
 function simulate(readWeather, timings, profile, scenario, includePoints) {
   const { start, morningStart, morningEnd, departure, end, wetAt } = timings;
   const first = readWeather(start);
-  const state = { glass: first.air, back: first.air, water: 0, ice: 0 };
+  const state = { glass: first.air, back: first.air, water: 0, ice: 0, snow: 0 };
   const points = [];
   let atDeparture;
   let lastVisibleIce = null;
@@ -343,7 +354,9 @@ function simulate(readWeather, timings, profile, scenario, includePoints) {
       state.water = Math.min(WATER_CAPACITY, state.water + WET_GLASS);
       wetApplied = true;
     }
-    if (t === departure) atDeparture = publicPoint(t, wx.air, state.glass, wx.vapor, state.ice);
+    if (t === departure) {
+      atDeparture = { ...publicPoint(t, wx.air, state.glass, wx.vapor, state.ice), snow: state.snow };
+    }
     const previousEpisodeIsActive = lastVisibleIce !== null && clearAfterIce === null;
     if (t >= morningStart && (t <= morningEnd || previousEpisodeIsActive)) {
       maxIce = Math.max(maxIce, state.ice);
@@ -374,19 +387,35 @@ export function predict(weather, settings = DEFAULTS, date = nextLocalDate(getLo
   const previous = dateByOffset(date, -1);
   const morningStart = localTime(date, '00:00');
   const departure = localTime(date, ownSettings.departure);
-  const start = localTime(previous, '17:00');
+  const overnightStart = localTime(previous, '17:00');
   const end = Math.max(localTime(date, '18:00'), departure);
   const morningEnd = Math.max(localTime(date, '12:00'), departure);
+  const parking = parkingProfiles[ownSettings.parking];
+  const surfaceProfile = surfaceProfiles[surface];
+  const snowCapture = ownSettings.parking === 'covered' ? 0 :
+    parking.wetting * surfaceProfile.rainCapture;
+  const earliestWeather = (weather?.hourly?.time?.[0] ?? Infinity) * 1000;
+  const earliestSnow = Math.max(localTime(previous, '00:00'), earliestWeather);
+  const lookback = snowCapture ? Math.min(overnightStart, earliestSnow) : overnightStart;
+  const readWeather = weatherReader(weather, lookback, end);
+  // Carry snow from earlier in the day forward while keeping the usual dry start.
+  let start = overnightStart;
+  for (let hour = lookback; hour < overnightStart; hour += HOUR) {
+    if (readWeather(hour + HOUR / 2).snow > 0) {
+      start = hour;
+      break;
+    }
+  }
   const timings = { start, morningStart, morningEnd, departure, end, wetAt: localTime(previous, '21:00') };
-  const readWeather = weatherReader(weather, start, end);
   const profile = {
-    surface: surfaceProfiles[surface],
-    parking: parkingProfiles[ownSettings.parking],
+    surface: surfaceProfile,
+    parking,
     sun: sunlightProfiles[ownSettings.sun],
     backing: surface === 'mirror' ? mirrorHousing : windowProfiles[ownSettings.windows],
     backCapacity: surface === 'mirror' ? 8_000 : 25_000,
     backAbsorption: surface === 'mirror' ? 0.16 : 0.13,
     wet: ownSettings.wet,
+    snowCapture,
   };
   const nominal = simulate(readWeather, timings, profile, scenarios.central, true);
   const colder = simulate(readWeather, timings, profile, scenarios.colder, false);
@@ -411,6 +440,7 @@ export function predict(weather, settings = DEFAULTS, date = nextLocalDate(getLo
     surface,
     risk,
     atDeparture: { glass: nominalAtDeparture.glass, air: nominalAtDeparture.air, ice: nominalAtDeparture.ice },
+    snowAtDeparture: estimates.some(record => record.atDeparture.snow >= FULL_SNOW_COVER / 2),
     melt,
     hadIce: icy.length > 0,
     points: nominal.points,

@@ -1,11 +1,11 @@
-import { DEFAULTS, MODEL_VERSION, forecastUrl, getLocalDate, nextLocalDate, predict } from './model.mjs?v=20261124-1';
+import { DEFAULTS, MODEL_VERSION, forecastUrl, getLocalDate, nextLocalDate, predict } from './model.mjs?v=20261215-1';
 
 const $ = id => document.getElementById(id);
 const preferencesKey = 'windshield-frost.preferences.v1';
 const historyKey = 'windshield-frost.observations.v1';
 const feedbackKey = 'windshield-frost.feedback.v1';
 const forecastsKey = 'windshield-frost.forecasts.v1';
-const weatherKey = 'windshield-frost.weather.v1';
+const weatherKey = 'windshield-frost.weather.v2';
 const localZone = 'America/Indiana/Indianapolis';
 const timeFormat = new Intl.DateTimeFormat('en-US', {
   timeZone: localZone, hour: 'numeric', minute: '2-digit',
@@ -311,19 +311,21 @@ function paintForecast(prediction, settings) {
     thaw = 'May persist past afternoon';
     thawNote = 'Ice may still be present at the end of the modeled period.';
   } else if (prediction) {
-    thaw = 'No melt needed';
-    thawNote = 'The model estimates little or no outside ice for these settings.';
+    thaw = 'Little or no ice';
   }
   $('melt').textContent = thaw;
   $('melt-note').textContent = thawNote;
 
   const departure = toReadableTime(settings.departure);
   const statements = {
-    low: `Little or no outside frost is expected at your ${departure} departure.`,
+    low: `Little or no outside frost or ice is expected at your ${departure} departure.`,
     possible: `Some of the modeled conditions leave outside frost or ice at ${departure}.`,
     likely: `The estimated glass temperature and moisture support outside frost or ice at ${departure}.`,
   };
-  $('verdict-copy').textContent = prediction ? statements[prediction.risk] : 'The estimate will appear once hourly weather data is available.';
+  const snowNote = prediction?.snowAtDeparture
+    ? ' Snow may still need brushing off. The frost rating and thaw estimate apply to ice on the glass.'
+    : '';
+  $('verdict-copy').textContent = prediction ? statements[prediction.risk] + snowNote : 'The estimate will appear once hourly weather data is available.';
   $('trace-summary').textContent = prediction
     ? `Estimated glass temperature at departure is ${Math.round(prediction.atDeparture.glass)}°F for the ${label.toLowerCase()}, with air at ${Math.round(prediction.atDeparture.air)}°F.`
     : 'Hourly chart unavailable.';

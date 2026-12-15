@@ -37,6 +37,7 @@ for (let i = 0; i < 3; i += 1, date = nextLocalDate(date)) {
       risk: forecast.risk,
       glassF: Math.round(forecast.atDeparture.glass),
       airF: Math.round(forecast.atDeparture.air),
+      snowAtDeparture: forecast.snowAtDeparture,
       naturalThawET: thaw,
       meltStart: start ? new Date(start).toISOString() : null,
       meltEnd: end ? new Date(end).toISOString() : null,
