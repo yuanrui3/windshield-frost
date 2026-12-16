@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c2230">
   <title>Thermal model · West Lafayette windshield forecast</title>
-  <link rel="stylesheet" href="./styles.css?v=20261124-1">
+  <link rel="stylesheet" href="./styles.css?v=20261216-1">
 </head>
 <body>
   <header class="site-header"><div class="shell header-inner">
     <a class="brand" href="./" aria-label="West Lafayette windshield forecast home"><span aria-hidden="true">❄</span> Windshield forecast</a>
-    <nav aria-label="Main navigation"><a href="./">Forecast</a><a aria-current="page" href="./model.html">Thermal model</a></nav>
+    <nav aria-label="Main navigation"><a href="./">Forecast</a><a aria-current="page" href="./model.html">Thermal model</a>
+        <a href="./validation.html">Field tests</a></nav>
   </div></header>
   <main class="shell article">
     <div class="intro"><div><p class="location">West Lafayette, Indiana</p><h1>The thermal model</h1><p>How windshields, side windows and mirrors cool overnight and clear after sunrise.</p></div></div>
@@ -18,7 +19,7 @@
     <section class="panel"><h2>Why the glass can be colder than the air</h2>
       <p>At night a windshield emits infrared energy toward the sky. Under open sky it can lose more energy than it receives from the air and its surroundings. A carport blocks much of that exchange. Wind moves the glass temperature toward the outdoor air temperature. Low clouds typically send more infrared heat toward the glass than thin high clouds.</p>
       <p class="equation">Glass heat capacity × temperature change per second = heat exchange with the air and the back of the glass + net infrared + absorbed sunlight + heat released or used by phase changes.</p>
-      <p>Open-Meteo supplies hourly air temperature, dew point, wind, cloud layers, precipitation and sunlight. The solver uses shorter time steps and runs neighboring scenarios for uncertainty. The site's labels describe scenario agreement. They are qualitative, with no measured probability attached.</p>
+      <p>Open-Meteo supplies hourly air temperature, dew point, wind, cloud layers, precipitation and sunlight. The solver uses shorter time steps and runs neighboring scenarios for uncertainty. At departure, the model counts ice as visible at 5 grams per square meter. Frost is <strong>likely</strong> if all three scenarios reach that mark or the central estimate reaches 20 grams per square meter. Frost is <strong>possible</strong> if at least one scenario reaches 5 and the likely rule does not apply. Otherwise it is <strong>unlikely</strong>. These labels have no measured probability attached.</p>
     </section>
 
     <section class="panel"><h2>How frost starts and melts</h2>
@@ -41,10 +42,12 @@
 
     <section class="panel"><h2>How to report what you saw</h2>
       <p>Use the <a href="./#feedback">forecast poll</a> to record a missed frost, a false alarm or a correct forecast. Choose the morning and surface and add the time you checked. Use the detailed log to record when ice cleared or to describe differences between panes. The rear window is also available in the detailed log.</p>
-      <p>Your entries stay in this browser. To contribute a poll answer to the project, open the prefilled Google Form, review the fields and submit. Anyone can contribute without providing a name or email address. The project owner can read the responses. If you receive the nightly forecast by Gmail, you can also reply with the surface, what you saw and the check time. Those replies are processed privately once each evening.</p>
+      <p>Your entries stay in this browser. To contribute a poll answer to the project, open the prefilled Google Form, review the fields and submit. Anyone can contribute without providing a name or email address. The project owner can read the responses.</p>
+      <p>If you receive the evening forecast, just reply <strong>Frost</strong> or <strong>No frost</strong> for the front windshield. A check time is optional. Replies are processed privately each evening. Without a check time, the report counts toward the morning tally and stays out of departure accuracy scores.</p>
     </section>
 
     <section class="panel"><h2>How observations can improve the model</h2>
+      <p><a href="./validation.html">Explore 40 public windshield observations</a> and see how a stricter warning rule changes both false alarms and missed frost.</p>
       <p>Two cars in the same weather forecast can start the night with different amounts of water on the glass. One may face open sky while the other sits under a carport. Reports of both frosty and clear mornings help show which forecast labels are reliable at a given parking spot. People may report errors more often than correct forecasts, so the mix of reports matters.</p>
       <p>The offline calibration tool compares timed observations with forecasts issued for that surface before departure. With enough matched mornings, it estimates how often each label was followed by ice and tests those estimates on later mornings. Live forecasts still use the physical model and its published assumptions.</p>
       <p>Researchers measured temperature and dew on car surfaces and tested a dew scale on eight cars at five sites. Those observations help explain why glass angle matters. Purdue Mesonet measurements can help check the weather inputs.</p>

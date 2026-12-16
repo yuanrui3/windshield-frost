@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c2230">
+  <title>Windshield field tests · West Lafayette windshield forecast</title>
+  <link rel="stylesheet" href="./styles.css?v=20261216-1">
+  <script type="module" src="./validation/explore.mjs?v=20261216-1"></script>
+</head>
+<body>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="./" aria-label="West Lafayette windshield forecast home"><span aria-hidden="true">❄</span> Windshield forecast</a>
+    <nav aria-label="Main navigation"><a href="./">Forecast</a><a href="./model.html">Thermal model</a><a href="./validation.html" aria-current="page">Field tests</a></nav>
+  </div></header>
+  <main class="shell article field-tests">
+    <div class="intro"><div>
+      <p class="location">U.S. field tests · December 16, 2026</p>
+      <h1>How often did the model give false alarms?</h1>
+      <p>With the European forecast, the model warned on <strong>5 of 9 mornings without frost</strong>. It also caught <strong>14 of 15 frosty mornings</strong>. We kept the current warning rule because limiting warnings to “likely” would have avoided one false alarm and missed six more frosts.</p>
+    </div></div>
+
+    <section class="panel">
+      <h2>Compare the weather inputs</h2>
+      <p>We replayed 19 reports of no windshield frost and 21 reports of frost. Each row uses the reports with weather available from that source. Some mornings appear in several rows.</p>
+      <table class="evidence">
+        <thead><tr><th scope="col">Weather input</th><th scope="col">False alarms on frost-free mornings</th><th scope="col">Warnings on frosty mornings</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">European IFS</th><td>5 of 9</td><td>14 of 15</td></tr>
+          <tr><th scope="row">U.S. HRRR</th><td>2 of 4</td><td>6 of 8</td></tr>
+          <tr><th scope="row">ERA5 reconstruction</th><td>15 of 19</td><td>15 of 21</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">These are selected cases from different stations. They cannot tell you how often your West Lafayette alerts will be wrong. Your forecasts use a live weather blend. ERA5 uses observations that became available later.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="cases-title">
+      <h2 id="cases-title">Check individual mornings</h2>
+      <p>Change what counts as a warning, then open a morning to compare the forecast with the observer’s report. The settings below only affect this comparison.</p>
+      <div id="explorer" hidden>
+        <div class="form-grid">
+          <label>Weather input<select id="product">
+            <option value="ifs">European IFS</option><option value="hrrr">U.S. HRRR</option><option value="era5">ERA5 reconstruction</option>
+          </select></label>
+          <label>Warn when<select id="policy">
+            <option value="warn">Possible or likely</option><option value="likely">Likely only</option>
+          </select></label>
+          <label>Show mornings<select id="filter">
+            <option value="errors">All errors</option><option value="false">False alarms</option><option value="miss">Missed frost</option><option value="all">All mornings</option>
+          </select></label>
+        </div>
+        <label class="check"><input type="checkbox" id="exclude-snow"> Exclude mornings with modeled snow on the glass</label>
+        <p id="totals" class="equation" role="status"></p>
+        <div id="cases"></div>
+      </div>
+      <p id="fallback" class="muted">The <a href="./validation/observations.json">station records</a> and <a href="./validation/results.json">individual results</a> are also available as data files.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Would a simpler temperature rule work?</h2>
+      <p>Using the 13 earlier IFS mornings, we tried air temperature cutoffs from 32°F to 42°F. Warning at 36°F or below gave the fewest total errors, with ties going to the lowest cutoff. We then tried that rule on the same 11 later mornings as the physics model.</p>
+      <table class="evidence">
+        <caption>IFS observations from July 1, 2026 onward</caption>
+        <thead><tr><th scope="col">Warning rule</th><th scope="col">False alarms</th><th scope="col">Missed frost</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Possible or likely</th><td>2 of 4</td><td>1 of 7</td></tr>
+          <tr><th scope="row">Likely only</th><td>1 of 4</td><td>3 of 7</td></tr>
+          <tr><th scope="row">Air at or below 36°F</th><td>1 of 4</td><td>6 of 7</td></tr>
+        </tbody>
+      </table>
+      <p>The current warning rule and the temperature rule disagreed six times. The physics model was right five times and the temperature rule once. This small retrospective test gives us a reason to keep tracking both methods.</p>
+    </section>
+
+    <section class="panel">
+      <h2>What the reports can tell us</h2>
+      <p>We looked for explicit windshield observations. A blank report or a note about grass alone tells us too little. All frost-free examples came from CoCoRaHS and all frosty examples came from National Weather Service cooperative stations. A few stations appear many times. Local conditions, check times and reporting habits can influence the comparison.</p>
+      <p>We used the stated check time or the local observation time. We assumed an uncovered front windshield, moderate sun and initially dry glass. The actual parking spot and any clearing or warming of the car are usually unknown. A windshield can be frost-free and still have dew or snow on it.</p>
+      <p>The replay uses the previous day’s 18 UTC weather runs, including some historical IFS reruns. It scores ice at the observation time. Modeled snow is flagged separately. The current warning rule counts both possible and likely. In the feedback poll, possible stays a separate, uncertain category.</p>
+      <p><strong>Help test the forecast here.</strong> Reply <strong>Frost</strong> or <strong>No frost</strong> to your evening email, or <a href="./#feedback">log a morning</a> on the site. A time helps us compare conditions at departure. Replies without a time go into a separate private count.</p>
+      <p><a href="https://github.com/yuanrui3/windshield-frost/tree/main/validation">Reproduce the tests and see data credits</a> · <a href="./model.html">How the model works</a></p>
+    </section>
+  </main>
+  <footer class="shell footer"><p>Reports from <a href="https://www.cocorahs.org/">CoCoRaHS</a> and <a href="https://mesonet.agron.iastate.edu/COOP/">IEM</a>. Weather via <a href="https://open-meteo.com/">Open-Meteo</a>, ECMWF, NOAA and Copernicus. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><a href="./">Back to forecast</a></footer>
+</body>
+</html>

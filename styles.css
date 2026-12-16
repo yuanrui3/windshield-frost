@@ -131,3 +131,23 @@ input[type="checkbox"] { accent-color: #0c635f; width: 1.05rem; height: 1.05rem;
   #export { white-space: normal; }
   #trace { height: 207px; }
 }
+
+.header-inner, nav { flex-wrap: wrap; }
+.header-inner { padding-block: .55rem; }
+.field-tests .intro h1 { font-size: clamp(2rem, 4.35vw, 3.35rem); font-weight: 700; text-wrap: balance; max-width: 26ch; }
+.evidence { width: 100%; border-collapse: collapse; margin: .9rem 0; font-variant-numeric: tabular-nums; }
+.evidence caption { text-align: left; color: var(--muted); margin-bottom: .4rem; }
+.evidence th, .evidence td { padding: .68rem .75rem; text-align: left; border-bottom: 1px solid var(--edge); }
+.evidence thead { color: var(--teal); background: #eef7f5; }
+.evidence th { font-weight: 630; }
+.evidence td { font-size: 1.05rem; font-weight: 610; }
+#cases details { padding: .66rem .1rem; border-top: 1px solid var(--edge); }
+#cases summary { cursor: pointer; color: var(--teal); font-weight: 620; }
+#cases details p { margin-top: .45rem; }
+@media (max-width: 630px) {
+  .evidence { table-layout: fixed; font-size: .85rem; overflow-wrap: anywhere; }
+  .evidence th, .evidence td { padding: .55rem .25rem; }
+  .evidence td { font-size: .95rem; }
+  .evidence th:first-child { width: 37%; }
+  .field-tests .form-grid { grid-template-columns: 1fr; }
+}

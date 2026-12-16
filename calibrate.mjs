@@ -27,6 +27,11 @@ function minutes(clock) {
   return Number(clock.slice(0, 2)) * 60 + Number(clock.slice(3));
 }
 
+function validDate(date) {
+  const day = new Date(date + 'T12:00:00Z');
+  return Number.isFinite(+day) && day.toISOString().slice(0, 10) === date;
+}
+
 function canonical(surface) {
   return surface === 'mirrors' ? 'mirror' : surface ?? 'front';
 }
@@ -43,8 +48,7 @@ function matchSample(row, source) {
   const departure = forecast.settings?.departure;
   const offset = Math.abs(minutes(row.observedTime) - minutes(departure));
   if (!Number.isFinite(offset) || offset > 60) return 'missing check time or over one hour from departure';
-  const date = new Date(row.date + 'T12:00:00Z');
-  if (!Number.isFinite(+date) || date.toISOString().slice(0, 10) !== row.date) return 'invalid date';
+  if (!validDate(row.date)) return 'invalid date';
   const cutoff = row.date + ' ' + (row.observedTime < departure ? row.observedTime : departure);
   const issued = localStamp(forecast.issuedAt);
   const saved = localStamp(forecast.savedAt);
@@ -157,9 +161,27 @@ function csvRows(input) {
   return rows;
 }
 
+function untimedSummary(rows) {
+  const versions = [...new Set(rows.map(row => row.version))].sort();
+  return {
+    description: 'Front windshield Gmail replies with no check time. These voluntary reports are excluded from departure scoring, date splits and calibration. Warnings include possible and likely. Clear reports after warnings do not establish a false-positive rate.',
+    distinctMornings: rows.length,
+    byModelVersion: versions.map(modelVersion => {
+      const subset = rows.filter(row => row.version === modelVersion);
+      const outcomesByIssuedRisk = counts(subset);
+      const { possible, likely } = outcomesByIssuedRisk;
+      return {
+        modelVersion, reportedMornings: subset.length, outcomesByIssuedRisk,
+        warningsReported: possible.icy + possible.clear + likely.icy + likely.clear,
+        clearAfterWarning: possible.clear + likely.clear,
+      };
+    }),
+  };
+}
+
 function privateSample(fields) {
   if (fields.length > sheetHeaders.length) return 'too many sheet columns';
-  const [id, date, surface, outcome, classification, risk, issued, recorded, channel, time, ,
+  const [id, date, surface, outcome, classification, risk, issued, recorded, channel, time, cleared,
     version, assessment, departure, parking, sun, wet] = fields.map(value => String(value ?? '').trim());
   if (!id || !surfaces.includes(surface) || !['gmail', 'website'].includes(channel)) return 'missing event, surface or channel';
   if (!['frost', 'ice', 'clear'].includes(outcome)) return 'no explicit outside frost/clear outcome';
@@ -174,14 +196,31 @@ function privateSample(fields) {
   if (Object.hasOwn(assessedIcy, assessment) && assessedIcy[assessment] !== (actual === 'icy')) {
     return 'reported assessment contradicts the explicit observation';
   }
-  const timestamp = /T.+(?:Z|[+-]\d{2}:\d{2})$/i;
-  if (!timestamp.test(issued) || !timestamp.test(recorded) || !localStamp(recorded)) return 'invalid sheet timestamps';
+  const timestamp = /^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/i;
+  if (![issued, recorded].every(value => timestamp.test(value) && validDate(value.slice(0, 10)) && localStamp(value))) {
+    return 'invalid sheet timestamps';
+  }
+  const setup = [departure, parking || '', sun || '', wet?.toLowerCase() || ''].join('|');
+  if (!time && channel === 'gmail' && surface === 'front') {
+    // A reply can describe the morning without establishing what was on the glass at departure.
+    if (!/^gmail:\S+$/.test(id) || !validDate(date) || !Number.isFinite(minutes(departure)) ||
+        !version || /^(?:unknown|unversioned|unverified)$/i.test(version) ||
+        !['open', 'sheltered', 'covered'].includes(parking) || !['full', 'moderate', 'shade'].includes(sun) ||
+        !/^(?:true|false)$/i.test(wet) || (cleared && !Number.isFinite(minutes(cleared))) ||
+        (assessment && assessment !== expected && !Object.hasOwn(assessedIcy, assessment))) {
+      return 'invalid or incomplete untimed Gmail metadata';
+    }
+    if (localStamp(issued).slice(0, 10) >= date || localStamp(recorded).slice(0, 10) < date) {
+      return 'expected a prior-night forecast and a reply on or after the forecast date';
+    }
+    return { date, surface, risk, icy: Number(actual === 'icy'), version, setup, untimed: true, issuedAt: Date.parse(issued) };
+  }
   if (time && localStamp(recorded) < date + ' ' + time) return 'observation reported before its check time';
   const forecast = { date, surface, risk, issuedAt: issued, modelVersion: version, settings: {departure} };
   const sample = matchSample({ date, surface, outcome, observedTime: time, forecast }, channel);
   if (typeof sample === 'string') return sample;
   // If one date has conflicting outcomes or setups, no private observer is chosen as representative.
-  return { ...sample, setup: [departure, parking || '', sun || '', wet || ''].join('|') };
+  return { ...sample, setup };
 }
 
 function sheetSamples(rows) {
@@ -189,7 +228,7 @@ function sheetSamples(rows) {
       !sheetHeaders.every((header, i) => rows[0][i] === header)) {
     throw new Error('Expected the normalized private feedback sheet with its 17-column header.');
   }
-  const groups = new Map(), excluded = {}, eligibleByChannel = { gmail: 0, website: 0 };
+  const groups = new Map(), untimed = new Map(), excluded = {}, eligibleByChannel = { gmail: 0, website: 0 };
   const skip = (reason, n = 1) => { excluded[reason] = (excluded[reason] ?? 0) + n; };
   let inputRows = 0;
   for (const fields of rows.slice(1)) {
@@ -198,26 +237,31 @@ function sheetSamples(rows) {
     inputRows++;
     const sample = privateSample(fields);
     if (typeof sample === 'string') { skip(sample); continue; }
-    eligibleByChannel[sample.source]++;
+    if (!sample.untimed) eligibleByChannel[sample.source]++;
+    const target = sample.untimed ? untimed : groups;
     const key = sample.date + '/' + sample.surface;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(sample);
+    if (!target.has(key)) target.set(key, []);
+    target.get(key).push(sample);
   }
-  const samples = [];
-  for (const group of groups.values()) {
+  const samples = [], replies = [];
+  for (const [key, group] of [...groups, ...untimed]) {
     const first = group[0];
-    if (group.some(row => row.risk !== first.risk || row.icy !== first.icy ||
-        row.version !== first.version || row.setup !== first.setup)) {
+    if (first.untimed && groups.has(key)) {
+      skip('untimed replies overlap a timed morning and surface', group.length);
+    } else if (group.some(row => row.risk !== first.risk || row.icy !== first.icy ||
+        row.version !== first.version || row.setup !== first.setup || row.issuedAt !== first.issuedAt)) {
       skip('reports disagree on the same morning and surface', group.length);
     } else {
       if (group.length > 1) skip('agreeing same-morning reports collapsed', group.length - 1);
-      samples.push(first);
+      if (first.untimed) replies.push(first);
+      else samples.push(first);
     }
   }
   const dates = [...new Set(samples.map(row => row.date))].sort();
   const commonHoldout = dates[Math.floor(dates.length * 2 / 3)];
   return { samples, commonHoldout, details: {
     sheetRows: inputRows, eligibleByChannel, distinctMornings: dates.length, commonHoldoutStarts: commonHoldout ?? null, excluded,
+    untimedGmail: untimedSummary(replies),
     grouping: 'One example per surface and date. Agreeing reports count once. Groups with conflicting setups, versions, verdicts or outcomes are excluded. This can favor mornings with more uniform conditions. All surfaces and versions share the same holdout dates.',
   } };
 }
@@ -243,7 +287,7 @@ function report(input) {
 
 try {
   if (process.argv.length !== 3) throw new Error('Usage: node calibrate.mjs EXPORTED-LOG.json or PRIVATE-FEEDBACK.csv');
-  console.log(JSON.stringify(report(readFileSync(process.argv[2], 'utf8')), null, 2));
+  console.log(JSON.stringify(report(readFileSync(process.argv[2] === '-' ? 0 : process.argv[2], 'utf8')), null, 2));
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

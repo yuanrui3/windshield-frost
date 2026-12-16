@@ -1,0 +1,619 @@
+{
+  "model": "2026-12-15.1",
+  "runs": {
+    "ifs": {
+      "AL-LS-15-2024-10-16": {
+        "risk": "low",
+        "airF": 42.44,
+        "glassF": 34.19035583519347,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "LOAU1-2024-10-21": {
+        "risk": "likely",
+        "airF": 38.839999999999996,
+        "glassF": 29.738064063804902,
+        "iceGM2": 127.33857380619712,
+        "snow": false,
+        "shelteredRisk": "likely"
+      },
+      "CO-LR-735-2024-12-17": {
+        "risk": "low",
+        "airF": 38.660000000000004,
+        "glassF": 32,
+        "iceGM2": 0.17925144484688837,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "WI-FL-6-2025-04-16": {
+        "risk": "likely",
+        "airF": 25.955,
+        "glassF": 18.54851672274389,
+        "iceGM2": 43.18099964191338,
+        "snow": false,
+        "shelteredRisk": "likely"
+      },
+      "IL-BN-14-2025-10-24": {
+        "risk": "likely",
+        "airF": 31.1,
+        "glassF": 21.761090754238253,
+        "iceGM2": 117.68314728617378,
+        "snow": false,
+        "shelteredRisk": "likely"
+      },
+      "LOAU1-2025-11-24": {
+        "risk": "likely",
+        "airF": 35.42,
+        "glassF": 23.551247157561036,
+        "iceGM2": 103.20904613745992,
+        "snow": false,
+        "shelteredRisk": "likely"
+      },
+      "ORDC2-2025-12-09": {
+        "risk": "possible",
+        "airF": 35.06,
+        "glassF": 27.406609922220717,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2026-01-27": {
+        "risk": "possible",
+        "airF": 16.7,
+        "glassF": 6.257932335903142,
+        "iceGM2": 1.4791263360365854,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2026-01-28": {
+        "risk": "possible",
+        "airF": 23.36,
+        "glassF": 11.620069241733198,
+        "iceGM2": 15.302531611556539,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2026-02-07": {
+        "risk": "likely",
+        "airF": 29.84,
+        "glassF": 20.557229924839124,
+        "iceGM2": 68.04356154634691,
+        "snow": false,
+        "shelteredRisk": "likely"
+      },
+      "ORDC2-2026-03-12": {
+        "risk": "possible",
+        "airF": 30.92,
+        "glassF": 21.462440865086503,
+        "iceGM2": 8.265042618524598,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "MI-DC-10-2026-04-09": {
+        "risk": "likely",
+        "airF": 33.56,
+        "glassF": 28.19764244206848,
+        "iceGM2": 310.06431588567614,
+        "snow": false,
+        "shelteredRisk": "likely"
+      },
+      "CTRO1-2026-05-02": {
+        "risk": "likely",
+        "airF": 35.42,
+        "glassF": 30.04557389678806,
+        "iceGM2": 201.63921420132235,
+        "snow": false,
+        "shelteredRisk": "likely"
+      },
+      "MI-DC-10-2026-09-23": {
+        "risk": "low",
+        "airF": 43.55,
+        "glassF": 35.918804310183084,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "RSEM7-2026-10-17": {
+        "risk": "possible",
+        "airF": 41,
+        "glassF": 32.42435721027519,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "SCTK2-2026-10-18": {
+        "risk": "low",
+        "airF": 42.8,
+        "glassF": 33.97429850850945,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "MN-HN-6-2026-10-19": {
+        "risk": "low",
+        "airF": 45.68,
+        "glassF": 35.715191621351494,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "LOAU1-2026-10-24": {
+        "risk": "likely",
+        "airF": 39.38,
+        "glassF": 30.053410656735586,
+        "iceGM2": 73.82613943806952,
+        "snow": false,
+        "shelteredRisk": "possible"
+      },
+      "SD-PK-6-2026-11-10": {
+        "risk": "possible",
+        "airF": 38.12,
+        "glassF": 27.983267389822227,
+        "iceGM2": 3.5535387628647443,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2026-11-11": {
+        "risk": "likely",
+        "airF": 39.92,
+        "glassF": 29.603335607246095,
+        "iceGM2": 35.56521956281901,
+        "snow": false,
+        "shelteredRisk": "possible"
+      },
+      "ORDC2-2026-11-12": {
+        "risk": "likely",
+        "airF": 37.4,
+        "glassF": 28.172270103324994,
+        "iceGM2": 85.31149234221954,
+        "snow": false,
+        "shelteredRisk": "likely"
+      },
+      "ORDC2-2026-11-13": {
+        "risk": "likely",
+        "airF": 38.3,
+        "glassF": 31.216156231195452,
+        "iceGM2": 113.96175678675702,
+        "snow": false,
+        "shelteredRisk": "possible"
+      },
+      "SD-PK-6-2026-12-01": {
+        "risk": "likely",
+        "airF": 31.1,
+        "glassF": 22.345492620184874,
+        "iceGM2": 57.24781424859755,
+        "snow": false,
+        "shelteredRisk": "possible"
+      },
+      "LOAU1-2026-12-03": {
+        "risk": "possible",
+        "airF": 34.16,
+        "glassF": 34.56182276002386,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      }
+    },
+    "hrrr": {
+      "MI-DC-10-2026-04-09": {
+        "risk": "likely",
+        "airF": 36.476,
+        "glassF": 32,
+        "iceGM2": 152.6241343282619,
+        "snow": false,
+        "shelteredRisk": "possible"
+      },
+      "CTRO1-2026-05-02": {
+        "risk": "possible",
+        "airF": 35.78,
+        "glassF": 33.103574610412146,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "possible"
+      },
+      "MI-DC-10-2026-09-23": {
+        "risk": "likely",
+        "airF": 40.01,
+        "glassF": 30.649743076584166,
+        "iceGM2": 73.61141251031394,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "RSEM7-2026-10-17": {
+        "risk": "possible",
+        "airF": 39.38,
+        "glassF": 32,
+        "iceGM2": 0.4338775755596408,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "SCTK2-2026-10-18": {
+        "risk": "likely",
+        "airF": 40.28,
+        "glassF": 31.500977409189055,
+        "iceGM2": 32.81584325665792,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "MN-HN-6-2026-10-19": {
+        "risk": "low",
+        "airF": 44.239999999999995,
+        "glassF": 37.34070001859935,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "LOAU1-2026-10-24": {
+        "risk": "likely",
+        "airF": 36.32,
+        "glassF": 31.939859525477328,
+        "iceGM2": 88.8842158119876,
+        "snow": false,
+        "shelteredRisk": "possible"
+      },
+      "SD-PK-6-2026-11-10": {
+        "risk": "low",
+        "airF": 35.42,
+        "glassF": 27.524103028870712,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2026-11-11": {
+        "risk": "low",
+        "airF": 33.8,
+        "glassF": 20.584462191408655,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2026-11-12": {
+        "risk": "possible",
+        "airF": 33.8,
+        "glassF": 22.422477660177055,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2026-11-13": {
+        "risk": "low",
+        "airF": 38.3,
+        "glassF": 37.458974899224266,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "LOAU1-2026-12-03": {
+        "risk": "likely",
+        "airF": 33.08,
+        "glassF": 32,
+        "iceGM2": 52.976090727975084,
+        "snow": false,
+        "shelteredRisk": "possible"
+      }
+    },
+    "era5": {
+      "MO-BN-2-2012-04-11": {
+        "risk": "low",
+        "airF": 36.14,
+        "glassF": 26.60350186574492,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "NJ-MN-48-2014-11-03": {
+        "risk": "low",
+        "airF": 38.839999999999996,
+        "glassF": 31.606244318938273,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "NC-CH-41-2019-11-03": {
+        "risk": "possible",
+        "airF": 42.18799999999999,
+        "glassF": 34.455626898178465,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "NC-CH-41-2020-11-02": {
+        "risk": "low",
+        "airF": 39.74,
+        "glassF": 32.14998208668183,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "NJ-MN-48-2020-12-02": {
+        "risk": "low",
+        "airF": 36.769999999999996,
+        "glassF": 30.779909905086846,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2022-10-13": {
+        "risk": "possible",
+        "airF": 42.8,
+        "glassF": 31.708250028982555,
+        "iceGM2": 0.9143634964638698,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "KY-PL-5-2022-11-14": {
+        "risk": "likely",
+        "airF": 27.5,
+        "glassF": 19.390700923123315,
+        "iceGM2": 96.357079509773,
+        "snow": false,
+        "shelteredRisk": "likely"
+      },
+      "ORDC2-2023-01-19": {
+        "risk": "likely",
+        "airF": 22.46,
+        "glassF": 11.906833264213013,
+        "iceGM2": 122.9534814781343,
+        "snow": true,
+        "shelteredRisk": "likely"
+      },
+      "ORDC2-2023-01-27": {
+        "risk": "low",
+        "airF": 27.032000000000004,
+        "glassF": 14.171300313155339,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2023-02-17": {
+        "risk": "possible",
+        "airF": 15.275000000000013,
+        "glassF": 5.21068904663715,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2023-03-03": {
+        "risk": "likely",
+        "airF": 28.94,
+        "glassF": 20.84964956768465,
+        "iceGM2": 72.31137832126457,
+        "snow": false,
+        "shelteredRisk": "likely"
+      },
+      "WY-PK-48-2023-03-03": {
+        "risk": "likely",
+        "airF": 17.240000000000002,
+        "glassF": 9.707555415948686,
+        "iceGM2": 20.545090703808487,
+        "snow": false,
+        "shelteredRisk": "possible"
+      },
+      "ORDC2-2023-04-20": {
+        "risk": "low",
+        "airF": 33.08,
+        "glassF": 25.340311998500276,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "MN-HN-6-2023-11-05": {
+        "risk": "possible",
+        "airF": 37.58,
+        "glassF": 32,
+        "iceGM2": 16.204792107419404,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "MN-HN-6-2023-12-20": {
+        "risk": "likely",
+        "airF": 27.14,
+        "glassF": 16.906813197990953,
+        "iceGM2": 69.48115507830386,
+        "snow": false,
+        "shelteredRisk": "possible"
+      },
+      "OR-YM-32-2024-05-08": {
+        "risk": "likely",
+        "airF": 38.839999999999996,
+        "glassF": 31.87117914742682,
+        "iceGM2": 95.4290730673552,
+        "snow": false,
+        "shelteredRisk": "possible"
+      },
+      "AL-LS-15-2024-10-16": {
+        "risk": "possible",
+        "airF": 40.46,
+        "glassF": 33.31521263784791,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "LOAU1-2024-10-21": {
+        "risk": "likely",
+        "airF": 40.46,
+        "glassF": 31.443481130398368,
+        "iceGM2": 153.68935013775013,
+        "snow": false,
+        "shelteredRisk": "possible"
+      },
+      "CO-LR-735-2024-12-17": {
+        "risk": "possible",
+        "airF": 35.6,
+        "glassF": 26.890201546521663,
+        "iceGM2": 13.022811424567614,
+        "snow": true,
+        "shelteredRisk": "low"
+      },
+      "WI-FL-6-2025-04-16": {
+        "risk": "possible",
+        "airF": 28.04,
+        "glassF": 18.290239136699856,
+        "iceGM2": 17.395319616361803,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "IL-BN-14-2025-10-24": {
+        "risk": "likely",
+        "airF": 28.22,
+        "glassF": 18.78472760949993,
+        "iceGM2": 117.92623943372332,
+        "snow": false,
+        "shelteredRisk": "likely"
+      },
+      "LOAU1-2025-11-24": {
+        "risk": "likely",
+        "airF": 31.64,
+        "glassF": 22.437183714421572,
+        "iceGM2": 134.24892970674742,
+        "snow": false,
+        "shelteredRisk": "likely"
+      },
+      "ORDC2-2025-12-09": {
+        "risk": "low",
+        "airF": 36.5,
+        "glassF": 27.665740202842642,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2026-01-27": {
+        "risk": "low",
+        "airF": 28.04,
+        "glassF": 22.127361828141815,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2026-01-28": {
+        "risk": "low",
+        "airF": 24.8,
+        "glassF": 14.686675714008704,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2026-02-07": {
+        "risk": "low",
+        "airF": 37.22,
+        "glassF": 28.30833721078632,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2026-03-12": {
+        "risk": "possible",
+        "airF": 30.74,
+        "glassF": 19.69279778970234,
+        "iceGM2": 0.2808363277413556,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "MI-DC-10-2026-04-09": {
+        "risk": "likely",
+        "airF": 34.327999999999996,
+        "glassF": 29.28440622206167,
+        "iceGM2": 274.79998575725415,
+        "snow": false,
+        "shelteredRisk": "likely"
+      },
+      "CTRO1-2026-05-02": {
+        "risk": "likely",
+        "airF": 33.8,
+        "glassF": 28.56549934232232,
+        "iceGM2": 323.51695250891686,
+        "snow": false,
+        "shelteredRisk": "likely"
+      },
+      "MI-DC-10-2026-09-23": {
+        "risk": "possible",
+        "airF": 38.96,
+        "glassF": 32,
+        "iceGM2": 2.8542729589697693,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "RSEM7-2026-10-17": {
+        "risk": "likely",
+        "airF": 38.839999999999996,
+        "glassF": 30.9352314619943,
+        "iceGM2": 101.49804008498933,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "SCTK2-2026-10-18": {
+        "risk": "likely",
+        "airF": 39.02,
+        "glassF": 32,
+        "iceGM2": 65.42411148017958,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "MN-HN-6-2026-10-19": {
+        "risk": "possible",
+        "airF": 41.36,
+        "glassF": 32.63061897021434,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "LOAU1-2026-10-24": {
+        "risk": "likely",
+        "airF": 39.74,
+        "glassF": 32,
+        "iceGM2": 141.77232964297164,
+        "snow": false,
+        "shelteredRisk": "possible"
+      },
+      "SD-PK-6-2026-11-10": {
+        "risk": "possible",
+        "airF": 36.32,
+        "glassF": 28.5249262405897,
+        "iceGM2": 5.468642123689302,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2026-11-11": {
+        "risk": "possible",
+        "airF": 43.519999999999996,
+        "glassF": 32,
+        "iceGM2": 15.178127757126996,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2026-11-12": {
+        "risk": "likely",
+        "airF": 41.54,
+        "glassF": 32,
+        "iceGM2": 54.868310813239354,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "ORDC2-2026-11-13": {
+        "risk": "likely",
+        "airF": 37.58,
+        "glassF": 32,
+        "iceGM2": 31.605847742808994,
+        "snow": false,
+        "shelteredRisk": "low"
+      },
+      "SD-PK-6-2026-12-01": {
+        "risk": "likely",
+        "airF": 29.12,
+        "glassF": 19.916230583606595,
+        "iceGM2": 123.56870104007413,
+        "snow": false,
+        "shelteredRisk": "likely"
+      },
+      "LOAU1-2026-12-03": {
+        "risk": "possible",
+        "airF": 36.32,
+        "glassF": 33.66903145181983,
+        "iceGM2": 0,
+        "snow": false,
+        "shelteredRisk": "low"
+      }
+    }
+  }
+}

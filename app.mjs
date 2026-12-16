@@ -465,8 +465,9 @@ function snapshotForFeedback(date, surface, time) {
   if (!forecast) return null;
   const availableAt = Math.max(forecast.issuedAt, forecast.savedAt ?? 0);
   const issued = getLocalDate(new Date(availableAt));
-  const checkTime = time || forecast.settings.departure;
-  if (issued > date || (issued === date && localHours.format(availableAt) >= checkTime)) return null;
+  const departure = forecast.settings.departure;
+  const cutoff = time && time < departure ? time : departure;
+  if (issued > date || (issued === date && localHours.format(availableAt) >= cutoff)) return null;
   return forecast;
 }
 
@@ -588,7 +589,8 @@ function paintObservationLink() {
     label.textContent = 'Rear windshield observations are saved in your log.';
     return;
   }
-  const forecast = forecastForObservation(date, surface);
+  const observedTime = observationForm.elements.namedItem('observedTime')?.value;
+  const forecast = snapshotForFeedback(date, surface, observedTime);
   label.textContent = forecast
     ? `${surfaces[surface]} · ${verdict[forecast.risk]} for ${toReadableTime(forecast.settings.departure)}. Linked to the ${forecast.source} from ${dateLabel(getLocalDate(new Date(forecast.issuedAt)), true)} at ${timeFormat.format(forecast.issuedAt)} ET.`
     : 'No earlier forecast is saved for this surface, date and setup.';
@@ -676,9 +678,10 @@ function saveObservation(event) {
     $('log-status').textContent = 'Choose today or an earlier date and record what you saw.';
     return;
   }
-  const forecast = forecastForObservation(date, surface);
+  const observedTime = data.get('observedTime') || null;
+  const forecast = snapshotForFeedback(date, surface, observedTime);
   const report = {
-    date, surface, outcome, observedTime: data.get('observedTime') || null,
+    date, surface, outcome, observedTime,
     meltTime: data.get('meltTime') || null, note: String(data.get('note') ?? '').trim(),
     forecast, recordedAt: Date.now(),
   };
