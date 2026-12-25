@@ -1,4 +1,6 @@
-# West Lafayette windshield forecast
+# West Lafayette windshield frost forecast
+
+[Open the forecast](https://yuanrui3.github.io/windshield-frost/)
 
 A small browser app for West Lafayette, Indiana. Using Open-Meteo weather, it estimates outside frost at departure and when ice may clear naturally over the next three mornings. Compare the front windshield, a typical raised side window and an unheated side mirror. The website assumes closed windows. The side-window and mirror estimates each represent either side of the car. One side may get more shelter or earlier sun.
 
